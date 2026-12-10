@@ -90,6 +90,11 @@ async function processImage(file) {
     let type = 'image/webp';
     let blob = await toBlob(canvas, type, 0.85);
     if (!blob || blob.type !== 'image/webp') {   // Safari may fall back to PNG
+        // JPEG has no transparency: paint white behind the image so
+        // see-through areas don't turn black
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, AVATAR_SIZE, AVATAR_SIZE);
         type = 'image/jpeg';
         blob = await toBlob(canvas, type, 0.85);
     }
