@@ -25,9 +25,14 @@
 
             <div class="avatar-row">
                 <img id="avatar-preview" class="avatar-large" alt="">
-                <div class="field">
-                    <label for="avatar-url">Avatar URL</label>
-                    <input type="url" id="avatar-url" placeholder="https://...">
+                <div class="avatar-controls">
+                    <input type="file" id="avatar-file" aria-label="Choose a profile picture"
+                           accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                    <div class="avatar-actions">
+                        <button type="button" id="avatar-upload-btn">Upload picture</button>
+                        <button type="button" id="avatar-remove-btn">Remove</button>
+                    </div>
+                    <p class="hint">JPG, PNG, WebP or GIF, up to 10 MB. It gets cropped to a square.</p>
                 </div>
             </div>
 
