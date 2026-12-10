@@ -9,5 +9,5 @@ The backend is using free supabase tier with PostgresDB
 DEV NOTE:
 If we ever add more themes, the system will be have to reworked to use injections!!!
 
-TODO:
-Allow user to upload their PFP, instead of having to provide a url
+SETUP:
+The avatar storage bucket and its policies are created by running `supabase/storage.sql` once in the Supabase SQL editor.

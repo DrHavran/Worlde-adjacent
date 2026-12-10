@@ -3,6 +3,13 @@ export const supabase = window.supabase.createClient(
     'sb_publishable_NE-iEaxSEAjSbnX1fcx4iw_7wt3F_90'
 );
 
+const AVATAR_BUCKET = 'avatars';
+
+// Storage path of a user's avatar (one file per user)
+function avatarPath(userId) {
+    return `${userId}/avatar`;
+}
+
 export async function getSession() {
     const { data } = await supabase.auth.getSession();
     return data.session;
@@ -153,6 +160,25 @@ export async function updateProfile(userId, updates) {
         .from('profiles')
         .update(updates)
         .eq('id', userId);
+    if (error) throw error;
+}
+
+// Upload your avatar and get its public URL (cache-busted)
+export async function uploadAvatar(userId, blob) {
+    const path = avatarPath(userId);
+    const { error } = await supabase.storage
+        .from(AVATAR_BUCKET)
+        .upload(path, blob, { upsert: true, contentType: blob.type, cacheControl: '604800' });
+    if (error) throw error;
+    const { data } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(path);
+    return `${data.publicUrl}?v=${Date.now()}`;
+}
+
+// Delete your avatar from storage
+export async function removeAvatar(userId) {
+    const { error } = await supabase.storage
+        .from(AVATAR_BUCKET)
+        .remove([avatarPath(userId)]);
     if (error) throw error;
 }
 
